@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BarangayConnect – Resident Services Portal (UI Prototype)</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14365d;--navy2:#0e2742;--sun:#f2b705;--paper:#f6f8fb;--ink:#1b2430;--mut:#5b6777;--line:#d5dce6;--ok:#1d7a46;--warn:#9a6500;--bad:#b3261e;--r:8px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+.bar{max-width:1100px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px;margin-right:auto}
+.seal{width:32px;height:32px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-weight:700}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a,.bell{color:#fff;text-decoration:none;padding:7px 11px;border-radius:var(--r);cursor:pointer;background:none;border:0;font:inherit}
+nav a:hover,.bell:hover{background:var(--navy2)}
+nav a.on{background:var(--sun);color:var(--navy);font-weight:700}
+.badge{background:var(--sun);color:var(--navy);border-radius:10px;padding:0 7px;font-size:13px;font-weight:700;margin-left:4px}
+main{max-width:1100px;margin:auto;padding:24px 16px 60px}
+h1{font-size:28px;margin:0 0 4px;color:var(--navy)}h2{font-size:20px;margin:0 0 10px;color:var(--navy)}
+.sub{color:var(--mut);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tile{display:block;text-align:left;background:#fff;border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:var(--r);padding:16px;cursor:pointer;font:inherit;color:inherit}
+.tile:hover{border-color:var(--navy)}.tile b{display:block;color:var(--navy);font-size:17px}.tile span{color:var(--mut);font-size:14px}
+label{display:block;font-weight:700;margin:14px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #9aa7b8;border-radius:var(--r);font:inherit;background:#fff}
+textarea{min-height:90px}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hint{font-size:14px;color:var(--mut);margin-top:3px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:var(--r);padding:11px 20px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--navy2)}.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}.btn.bad{background:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:15px}
+th{background:#eef2f7;color:var(--navy)}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:14px;font-weight:700;background:#e7eefb;color:var(--navy)}
+.pill.ok{background:#dff3e7;color:var(--ok)}.pill.warn{background:#fff1cc;color:var(--warn)}
+.steps{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.steps div{flex:1;min-width:110px;padding:8px 12px;border-bottom:4px solid var(--line);color:var(--mut)}
+.steps .on{border-color:var(--sun);color:var(--navy);font-weight:700}.steps .done{border-color:var(--navy);color:var(--navy)}
+.tl{list-style:none;padding:0;margin:0}.tl li{position:relative;padding:0 0 22px 34px;color:var(--mut)}
+.tl li:before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;border:3px solid var(--line);background:#fff}
+.tl li:after{content:"";position:absolute;left:8px;top:22px;bottom:0;width:2px;background:var(--line)}.tl li:last-child:after{display:none}
+.tl li.done:before{background:var(--navy);border-color:var(--navy)}.tl li.now:before{border-color:var(--sun);background:var(--sun)}
+.tl li.done,.tl li.now{color:var(--ink)}.tl b{display:block}
+.ref{font-size:26px;font-weight:700;letter-spacing:1px;color:var(--navy);background:#fff6d6;display:inline-block;padding:6px 14px;border-radius:var(--r);margin:6px 0}
+.note{background:#fff6d6;border:1px solid #ecd37a;border-radius:var(--r);padding:12px 16px;margin-bottom:16px;font-size:14px}
+.ann{border-left:4px solid var(--navy);padding-left:14px;margin-bottom:18px}.ann small{color:var(--mut)}
+.login{max-width:420px;margin:30px auto}
+dialog{border:0;border-radius:var(--r);padding:24px;max-width:460px;width:92%;box-shadow:0 10px 40px #0005}dialog::backdrop{background:#0008}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:12px 22px;border-radius:var(--r);display:none;z-index:9}
+.hide{display:none!important}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><div class="seal" aria-hidden="true">B</div>BarangayConnect</div>
+  <nav id="nav" class="hide" aria-label="Main">
+    <a data-go="home">Home</a><a data-go="request">Request a document</a><a data-go="requests">My requests</a>
+    <a data-go="report">Report a concern</a><a data-go="news">Announcements</a><a data-go="directory">Directory</a><a data-go="profile">My profile</a>
+  </nav>
+  <button class="bell hide" id="bell" aria-label="Notifications">Notifications<span class="badge" id="nbadge">3</span></button>
+  <button class="bell hide" id="out">Log out</button>
+</div></header>
+
+<main>
+<p class="note">Prototype only. All names, addresses and records are fictional. Nothing is saved.</p>
+
+<!-- LOGIN -->
+<section data-view="login" class="login card">
+  <h1>Welcome to BarangayConnect</h1><p class="sub">Barangay Sampaguita, Sample City. Sign in to use resident services.</p>
+  <label for="em">Email</label><input id="em" value="ana.reyes@example.com">
+  <label for="pw">Password</label><input id="pw" type="password" value="password123">
+  <div class="actions"><button class="btn" data-go="home" data-auth>Sign in</button><button class="btn alt" data-go="register">Create an account</button></div>
+  <p class="hint">Demo sign-in: no real login happens.</p>
+</section>
+
+<!-- REGISTER -->
+<section data-view="register" class="hide card">
+  <h1>Create a resident account</h1><p class="sub">Your barangay staff will verify your address before you can request documents.</p>
+  <div class="row"><div><label>Full name</label><input placeholder="e.g. Ana Reyes (sample)"></div><div><label>Birthdate</label><input type="date"></div></div>
+  <div class="row"><div><label>Email</label><input type="email"></div><div><label>Mobile number</label><input placeholder="09XX XXX XXXX"></div></div>
+  <label>Home address</label><input placeholder="House no., street, purok">
+  <label>Proof of residency</label><input type="file"><p class="hint">Upload a valid ID or utility bill (not saved in this demo).</p>
+  <div class="actions"><button class="btn" data-toast="Account submitted. Waiting for barangay verification." data-go="login">Submit for verification</button><button class="btn alt" data-go="login">Back to sign in</button></div>
+</section>
+
+<!-- HOME -->
+<section data-view="home" class="hide">
+  <h1>Good day, Ana</h1><p class="sub">What do you need from the barangay today?</p>
+  <div class="grid">
+    <button class="tile" data-go="request"><b>Request a document</b><span>Barangay clearance, residency, indigency</span></button>
+    <button class="tile" data-go="requests"><b>Track my requests</b><span>2 requests in progress</span></button>
+    <button class="tile" data-go="report"><b>Report a concern</b><span>Streetlights, garbage, noise, other</span></button>
+    <button class="tile" data-go="news"><b>Announcements</b><span>Events, schedules, advisories</span></button>
+    <button class="tile" data-go="directory"><b>Officials and hotlines</b><span>Office hours and emergency numbers</span></button>
+    <button class="tile" data-go="profile"><b>My profile</b><span>Personal and household details</span></button>
+  </div>
+  <div class="card" style="margin-top:20px"><h2>Latest announcement</h2><div class="ann"><b>Free anti-rabies vaccination for pets</b><br><small>Dec 17, 2026</small><p>Bring your pet to the barangay hall on Saturday, 8:00 AM to 12:00 NN.</p></div><button class="btn alt" data-go="news">See all announcements</button></div>
+</section>
+
+<!-- REQUEST: step 1 -->
+<section data-view="request" class="hide">
+  <h1>Request a document</h1><p class="sub">Fill in the form. You will review everything before submitting.</p>
+  <div class="steps"><div class="on">1. Fill in form</div><div>2. Review</div><div>3. Confirmation</div></div>
+  <div class="card">
+    <label for="dt">Document type</label>
+    <select id="dt"><option>Barangay Clearance</option><option>Certificate of Residency</option><option>Certificate of Indigency</option></select>
+    <label for="pu">Purpose</label>
+    <select id="pu"><option>Employment</option><option>Scholarship</option><option>Business permit</option><option>Valid ID application</option><option>Other</option></select>
+    <div class="row"><div><label for="cp">Number of copies</label><input id="cp" type="number" value="1" min="1" max="5"></div>
+    <div><label for="pk">Release option</label><select id="pk"><option>Pick up at barangay hall</option><option>Claim on a scheduled date</option></select></div></div>
+    <label>Valid ID (photo)</label><input type="file"><p class="hint">JPG or PDF, up to 5 MB.</p>
+    <label for="nt">Notes for the barangay (optional)</label><textarea id="nt"></textarea>
+    <div class="actions"><button class="btn" id="toReview">Continue to review</button><button class="btn alt" data-go="home">Cancel</button></div>
+  </div>
+</section>
+
+<!-- REQUEST: step 2 -->
+<section data-view="review" class="hide">
+  <h1>Review your request</h1><p class="sub">Check the details, then submit.</p>
+  <div class="steps"><div class="done">1. Fill in form</div><div class="on">2. Review</div><div>3. Confirmation</div></div>
+  <div class="card"><table><tbody id="rv"></tbody></table>
+    <div class="actions"><button class="btn" id="submitReq">Submit request</button><button class="btn alt" data-go="request">Edit details</button></div></div>
+</section>
+
+<!-- REQUEST: step 3 -->
+<section data-view="confirm" class="hide">
+  <h1>Request submitted</h1><p class="sub">We sent a copy of this confirmation to your email (simulated).</p>
+  <div class="steps"><div class="done">1. Fill in form</div><div class="done">2. Review</div><div class="on">3. Confirmation</div></div>
+  <div class="card"><p>Your reference number</p><div class="ref" id="cref"></div>
+    <p>Staff usually review requests within 1 to 2 working days. You will get a notification when the status changes.</p>
+    <div class="actions"><button class="btn" id="trackNew">Track this request</button><button class="btn alt" data-go="home">Back to home</button></div></div>
+</section>
+
+<!-- MY REQUESTS -->
+<section data-view="requests" class="hide">
+  <h1>My requests</h1><p class="sub">Select a request to see its status.</p>
+  <div class="card" style="overflow-x:auto"><table><thead><tr><th>Reference</th><th>Document</th><th>Date filed</th><th>Status</th><th></th></tr></thead><tbody id="rl"></tbody></table></div>
+</section>
+
+<!-- STATUS -->
+<section data-view="status" class="hide">
+  <h1 id="sref">Request status</h1><p class="sub" id="sdoc"></p>
+  <div class="card"><ul class="tl" id="tl"></ul>
+    <p id="smsg"></p>
+    <div class="actions"><button class="btn" id="adv">Simulate next status (demo)</button><button class="btn bad" id="cancel">Cancel request</button><button class="btn alt" data-go="requests">Back to my requests</button></div></div>
+</section>
+
+<!-- REPORT -->
+<section data-view="report" class="hide">
+  <h1>Report a concern</h1><p class="sub">Tell the barangay about a problem in your community. For emergencies, call the hotline in the Directory.</p>
+  <div class="card">
+    <div class="row"><div><label>Category</label><select><option>Streetlight or electrical</option><option>Garbage collection</option><option>Noise or disturbance</option><option>Road or drainage</option><option>Other</option></select></div>
+    <div><label>Location</label><input placeholder="Street or landmark"></div></div>
+    <label>Describe the problem</label><textarea></textarea>
+    <label>Photo (optional)</label><input type="file">
+    <div class="actions"><button class="btn" id="sendReport">Send report</button></div>
+    <p class="hint" id="rpOut"></p>
+  </div>
+  <div class="card" style="overflow-x:auto"><h2>My recent reports</h2><table><thead><tr><th>Ref</th><th>Concern</th><th>Date</th><th>Status</th></tr></thead>
+  <tbody><tr><td>RC-0031</td><td>Broken streetlight, Mabini St.</td><td>Dec 5, 2026</td><td><span class="pill ok">Resolved</span></td></tr>
+  <tr><td>RC-0034</td><td>Uncollected garbage, Purok 3</td><td>Dec 15, 2026</td><td><span class="pill warn">In progress</span></td></tr></tbody></table></div>
+</section>
+
+<!-- NEWS -->
+<section data-view="news" class="hide">
+  <h1>Announcements and events</h1><p class="sub">News from your barangay hall.</p>
+  <div class="card"><div class="ann"><b>Free anti-rabies vaccination for pets</b><br><small>Posted Dec 17, 2026 · Event on Dec 20</small><p>Bring your pet to the barangay hall, 8:00 AM to 12:00 NN.</p></div>
+  <div class="ann"><b>Holiday garbage collection schedule</b><br><small>Posted Dec 14, 2026</small><p>No collection on Dec 25 and Jan 1. Collection resumes the next day.</p></div>
+  <div class="ann"><b>Barangay assembly</b><br><small>Posted Dec 10, 2026 · Event on Jan 10</small><p>All residents are invited to the covered court at 4:00 PM.</p></div>
+  <button class="btn alt" data-toast="Reminder set for Dec 20 (simulated).">Remind me about the vaccination</button></div>
+</section>
+
+<!-- DIRECTORY -->
+<section data-view="directory" class="hide">
+  <h1>Officials and hotlines</h1><p class="sub">Barangay hall hours: Monday to Friday, 8:00 AM to 5:00 PM.</p>
+  <div class="grid">
+    <div class="card"><h2>Barangay officials</h2><p><b>Punong Barangay</b><br>Hon. Roberto Sample</p><p><b>Barangay Secretary</b><br>Ms. Lina Demo</p><p><b>Barangay Treasurer</b><br>Mr. Carlo Placeholder</p></div>
+    <div class="card"><h2>Emergency hotlines</h2><p><b>Barangay hotline</b><br>(02) 5555-0100</p><p><b>Police</b><br>(02) 5555-0117</p><p><b>Fire</b><br>(02) 5555-0160</p><p><b>Health center</b><br>(02) 5555-0142</p></div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section data-view="profile" class="hide">
+  <h1>My profile</h1><p class="sub">Keep your details current so requests are processed faster.</p>
+  <div class="card"><h2>Personal details</h2>
+    <div class="row"><div><label>Full name</label><input value="Ana Reyes (sample)"></div><div><label>Birthdate</label><input type="date" value="1995-04-12"></div></div>
+    <div class="row"><div><label>Email</label><input value="ana.reyes@example.com"></div><div><label>Mobile number</label><input value="0900 000 0000"></div></div>
+    <label>Home address</label><input value="123 Sample St., Purok 3, Barangay Sampaguita">
+    <p>Verification: <span class="pill ok">Verified resident</span></p>
+    <div class="actions"><button class="btn" data-toast="Profile changes saved (simulated).">Save changes</button><button class="btn alt" id="chpw">Change password</button></div></div>
+  <div class="card" style="overflow-x:auto"><h2>Household members</h2><table><thead><tr><th>Name</th><th>Relationship</th><th>Age</th></tr></thead>
+  <tbody><tr><td>Mario Reyes (sample)</td><td>Father</td><td>62</td></tr><tr><td>Lita Reyes (sample)</td><td>Mother</td><td>59</td></tr></tbody></table>
+  <div class="actions"><button class="btn alt" data-toast="Add member form would open here (simulated).">Add household member</button></div></div>
+</section>
+</main>
+
+<dialog id="dNotif"><h2>Notifications</h2>
+  <p><b>Your Certificate of Residency is ready for pickup.</b><br><small>BC-2026-0012 · Today</small></p>
+  <p><b>New announcement:</b> Free anti-rabies vaccination for pets.<br><small>Dec 17</small></p>
+  <p><b>Your report RC-0034 is now in progress.</b><br><small>Dec 16</small></p>
+  <div class="actions"><button class="btn" data-close>Close</button></div></dialog>
+<dialog id="dCancel"><h2>Cancel this request?</h2><p>This cannot be undone. You can file a new request any time.</p>
+  <div class="actions"><button class="btn bad" id="yesCancel">Yes, cancel request</button><button class="btn alt" data-close>Keep request</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const STEPS=["Submitted","Under review","Approved","Ready for pickup"];
+const FEES={"Barangay Clearance":50,"Certificate of Residency":30,"Certificate of Indigency":0};
+let reqs=[
+ {ref:"BC-2026-0012",type:"Certificate of Residency",date:"Dec 10, 2026",s:3},
+ {ref:"BC-2026-0015",type:"Certificate of Indigency",date:"Dec 16, 2026",s:1}];
+let cur=null, draft=null, n=16;
+const navMap={review:"request",confirm:"request",status:"requests"};
+function go(v){
+  $$("[data-view]").forEach(e=>e.classList.toggle("hide",e.dataset.view!==v));
+  const auth=!["login","register"].includes(v);
+  ["#nav","#bell","#out"].forEach(s=>$(s).classList.toggle("hide",!auth));
+  $$("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.go===(navMap[v]||v)));
+  if(v==="requests")renderList(); if(v==="status")renderStatus();
+  scrollTo(0,0);
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",2800)}
+function pill(s){return `<span class="pill ${s===3?"ok":s===0?"":"warn"}">${s===5?"Cancelled":STEPS[s]}</span>`}
+function renderList(){
+  $("#rl").innerHTML=reqs.map((r,i)=>`<tr><td>${r.ref}</td><td>${r.type}</td><td>${r.date}</td><td>${pill(r.s)}</td><td><button class="btn alt" data-open="${i}">View status</button></td></tr>`).join("");
+}
+function renderStatus(){
+  const r=reqs[cur]; $("#sref").textContent=r.ref; $("#sdoc").textContent=r.type+" · filed "+r.date;
+  if(r.s===5){$("#tl").innerHTML='<li class="now"><b>Cancelled</b>You cancelled this request.</li>';$("#smsg").textContent="";$("#adv").classList.add("hide");$("#cancel").classList.add("hide");return}
+  $("#tl").innerHTML=STEPS.map((x,i)=>`<li class="${i<r.s?"done":i===r.s?"now":""}"><b>${x}</b>${i===r.s?"Current status":i<r.s?"Done":""}</li>`).join("");
+  $("#smsg").textContent=r.s===3?"Your document is ready. Bring a valid ID to the barangay hall, Monday to Friday, 8:00 AM to 5:00 PM.":"We will notify you when the status changes.";
+  $("#adv").classList.toggle("hide",r.s===3); $("#cancel").classList.toggle("hide",r.s>0);
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a"); if(!t)return;
+  if(t.dataset.open!==undefined){cur=+t.dataset.open;go("status");return}
+  if(t.dataset.toast)toast(t.dataset.toast);
+  if(t.dataset.close!==undefined){t.closest("dialog").close();return}
+  if(t.dataset.go)go(t.dataset.go);
+});
+$("#out").onclick=()=>go("login");
+$("#bell").onclick=()=>{$("#dNotif").showModal();$("#nbadge").textContent="0"};
+$("#toReview").onclick=()=>{
+  draft={type:$("#dt").value,purpose:$("#pu").value,copies:+$("#cp").value||1,rel:$("#pk").value,note:$("#nt").value||"None"};
+  const fee=FEES[draft.type]*draft.copies;
+  $("#rv").innerHTML=[["Document",draft.type],["Purpose",draft.purpose],["Copies",draft.copies],["Release option",draft.rel],["Notes",draft.note],["Valid ID","id_photo_sample.jpg (simulated)"],["Fee",fee?"₱"+fee+" (pay at the barangay hall on release)":"Free"]].map(r=>`<tr><th style="width:30%">${r[0]}</th><td>${r[1]}</td></tr>`).join("");
+  go("review");
+};
+$("#submitReq").onclick=()=>{
+  const ref="BC-2026-00"+(n++); reqs.unshift({ref,type:draft.type,date:"Dec 19, 2026",s:0}); cur=0; $("#cref").textContent=ref; go("confirm");
+};
+$("#trackNew").onclick=()=>go("status");
+$("#adv").onclick=()=>{const r=reqs[cur]; if(r.s<3){r.s++;renderStatus();toast("Status updated: "+STEPS[r.s]+" (simulated)")}};
+$("#cancel").onclick=()=>$("#dCancel").showModal();
+$("#yesCancel").onclick=()=>{reqs[cur].s=5;$("#dCancel").close();renderStatus();toast("Request cancelled.")};
+$("#sendReport").onclick=()=>{$("#rpOut").textContent="Report sent. Reference RC-0036. Barangay staff will update the status here.";toast("Report sent.")};
+$("#chpw").onclick=()=>toast("Change-password form would open here (simulated).");
+go("login");
+</script>
+</body>
+</html>
